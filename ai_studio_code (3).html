@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAX Digital | High-End Digital Engineering</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 950: '#020617', 900: '#0f172a', 800: '#1e293b' },
+                        electric: { 500: '#3b82f6', 400: '#60a5fa' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #020617; overflow-x: hidden; }
+        
+        /* High-End Technical Background Pattern */
+        .tech-circuit-pattern {
+            background-color: #020617;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 30M30 60L30 30M0 30L60 30M0 0L5 5M55 55L60 60' stroke='rgba(59, 130, 246, 0.04)' fill='none' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(59, 130, 246, 0.08)'/%3E%3C/svg%3E");
+        }
+
+        .glass-header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-transition { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Floating HUD Elements */
+        .floating-orb {
+            position: absolute;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0px, 0px); }
+            50% { transform: translate(15px, -25px); }
+            100% { transform: translate(0px, 0px); }
+        }
+
+        .animate-float { animation: float 10s ease-in-out infinite; }
+        .bracket::before { content: "[ "; color: #3b82f6; font-family: 'JetBrains Mono'; }
+        .bracket::after { content: " ]"; color: #3b82f6; font-family: 'JetBrains Mono'; }
+    </style>
+</head>
+<body class="text-slate-300 font-sans tech-circuit-pattern">
+
+    <!-- Mobile Sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden transition-opacity duration-300 backdrop-blur-sm" onclick="toggleMenu()"></div>
+    <aside id="mobile-sidebar" class="fixed top-0 right-0 h-full w-72 bg-navy-950 border-l border-white/10 z-[70] translate-x-full sidebar-transition p-10 flex flex-col shadow-2xl">
+        <button onclick="toggleMenu()" class="self-end text-slate-500 hover:text-white mb-10"><i data-lucide="x"></i></button>
+        <nav class="space-y-6 font-mono text-xs uppercase tracking-widest">
+            <a href="#about" class="block hover:text-electric-500 py-2 border-b border-white/5" onclick="toggleMenu()">// Identity</a>
+            <a href="#services" class="block hover:text-electric-500 py-2 border-b border-white/5" onclick="toggleMenu()">// Capabilities</a>
+            <a href="#stability" class="block hover:text-electric-500 py-2 border-b border-white/5" onclick="toggleMenu()">// Integrity</a>
+            <a href="#contact" class="block text-electric-500 font-bold" onclick="toggleMenu()">// Initial_Request</a>
+        </nav>
+    </aside>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass-header">
+        <nav class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-electric-500 rounded flex items-center justify-center">
+                    <i data-lucide="layers" class="text-navy-950 w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tighter text-white">LAX<span class="font-light">DIGITAL</span></span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                <a href="#about" class="hover:text-electric-500">About</a>
+                <a href="#services" class="hover:text-electric-500">Services</a>
+                <a href="#stability" class="hover:text-electric-500">Stability</a>
+                <a href="#contact" class="bg-electric-500/10 text-electric-500 border border-electric-500 px-4 py-2 hover:bg-electric-500 hover:text-white transition-all rounded text-[10px]">Contact.sys</a>
+            </div>
+
+            <button class="md:hidden text-white" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION with High-Res Image -->
+    <section class="min-h-screen relative flex items-center pt-20">
+        <!-- Decoration orbs -->
+        <div class="floating-orb w-96 h-96 top-0 left-[-10%] opacity-40 animate-float"></div>
+        <div class="floating-orb w-[600px] h-[600px] bottom-0 right-[-10%] opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <div class="font-mono text-electric-500 text-xs bracket px-3 mb-6 inline-block">SYSTEM_STATUS: ACTIVE</div>
+                <h1 class="text-5xl md:text-8xl font-black text-white mb-6 uppercase tracking-tighter leading-none italic">
+                    Transforming <span class="text-electric-500">Digital</span> Realities.
+                </h1>
+                <p class="max-w-lg text-slate-500 text-lg md:text-xl font-mono mb-10 leading-relaxed italic border-l-2 border-white/5 pl-4 uppercase text-xs">
+                    // Building scalable web infrastructures, secure identities, and high-quality user experiences. From inception to long-term deployment.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-white text-navy-950 font-black rounded hover:bg-electric-500 hover:text-white transition-all text-xs tracking-widest uppercase shadow-2xl">Start Protocol</a>
+                    <a href="#services" class="px-8 py-4 border border-white/10 hover:border-electric-500 transition-all font-mono text-[10px] uppercase text-white tracking-[0.3em]">Module Overview</a>
+                </div>
+            </div>
+
+            <!-- Hero Image Mask -->
+            <div class="relative group">
+                <div class="absolute inset-0 bg-electric-500/20 blur-[80px] -z-10 animate-pulse"></div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 shadow-2xl rotate-2 group-hover:rotate-0 transition-transform duration-700">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" alt="Tech Background" class="grayscale group-hover:grayscale-0 transition-all duration-700 brightness-50">
+                    <div class="absolute bottom-4 left-4 bg-black/80 px-4 py-2 text-[10px] font-mono text-emerald-500 uppercase border border-emerald-500/20">
+                        Node: Production_Mainnet
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services with Tech Icons -->
+    <section id="services" class="py-24 bg-navy-950/60 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 border-l-4 border-white/10 pl-6">
+                <span class="font-mono text-[10px] text-slate-500 uppercase tracking-[0.4em] block mb-2 underline decoration-electric-500 underline-offset-4">Core_Functions</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white uppercase italic tracking-tighter">Systems Module Index</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Module 1 -->
+                <div class="p-8 border border-white/5 bg-navy-900/50 hover:bg-navy-900 group transition-all relative">
+                    <div class="text-electric-500 mb-6 transition-transform group-hover:scale-125 duration-300">
+                        <i data-lucide="monitor" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-white font-mono text-sm uppercase font-bold mb-4 tracking-tighter">Web Architecture</h3>
+                    <p class="text-[11px] text-slate-500 uppercase leading-loose">High-quality design & front-end implementation focused on user friction elimination.</p>
+                </div>
+                <!-- Module 2 -->
+                <div class="p-8 border border-white/5 bg-navy-900/50 hover:bg-navy-900 group transition-all">
+                    <div class="text-electric-500 mb-6 group-hover:rotate-12 transition-all">
+                        <i data-lucide="shield" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-white font-mono text-sm uppercase font-bold mb-4 tracking-tighter">Digital Identity</h3>
+                    <p class="text-[11px] text-slate-500 uppercase leading-loose">Comprehensive brand ecosystems for strong presence in emerging and traditional markets.</p>
+                </div>
+                <!-- Module 3 -->
+                <div class="p-8 border border-white/5 bg-navy-900/50 hover:bg-navy-900 group transition-all">
+                    <div class="text-electric-500 mb-6 group-hover:animate-pulse">
+                        <i data-lucide="box" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-white font-mono text-sm uppercase font-bold mb-4 tracking-tighter">Security Protocols</h3>
+                    <p class="text-[11px] text-slate-500 uppercase leading-loose">SSL deployment, hosting architecture, and 24/7 technical stability patches.</p>
+                </div>
+            </div>
+            
+            <!-- Secondary Modules Grid -->
+            <div class="mt-12 p-8 border border-white/5 rounded-xl bg-navy-950/80 flex flex-wrap justify-center gap-10 md:gap-20 grayscale opacity-40">
+                <span class="font-mono text-[9px] uppercase tracking-widest"><i data-lucide="check-circle" class="inline w-3 h-3 mr-1 text-electric-500"></i> SEO_Strategy</span>
+                <span class="font-mono text-[9px] uppercase tracking-widest"><i data-lucide="check-circle" class="inline w-3 h-3 mr-1 text-electric-500"></i> App_Develop</span>
+                <span class="font-mono text-[9px] uppercase tracking-widest"><i data-lucide="check-circle" class="inline w-3 h-3 mr-1 text-electric-500"></i> Domain_Auth</span>
+                <span class="font-mono text-[9px] uppercase tracking-widest"><i data-lucide="check-circle" class="inline w-3 h-3 mr-1 text-electric-500"></i> Graphic_Logic</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Growth / Integrity Visual (Stats-like HUD) -->
+    <section id="stability" class="py-24">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl group border border-white/5">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000" class="brightness-50 grayscale hover:grayscale-0 transition duration-1000" alt="Tech Architecture">
+                <div class="absolute inset-0 bg-navy-950/40"></div>
+                <div class="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-navy-950">
+                    <span class="text-electric-500 font-mono text-xs font-bold uppercase tracking-widest mb-4 italic">Commitment to Integrity</span>
+                    <h3 class="text-2xl font-bold text-white mb-4 uppercase">Stability Protocol 2.0</h3>
+                    <div class="flex gap-4">
+                        <div class="bg-black/80 px-4 py-2 border border-white/10 font-mono text-[10px] text-white">UPTIME: 99.9%</div>
+                        <div class="bg-black/80 px-4 py-2 border border-white/10 font-mono text-[10px] text-white italic underline decoration-electric-500">FAILOVER_ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-3xl font-black text-white uppercase mb-8 italic tracking-tighter">Scaling Into Tomorrow</h2>
+                <div class="space-y-6">
+                    <div class="flex gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+                        <i data-lucide="award" class="text-slate-500 group-hover:text-electric-500"></i>
+                        <div>
+                            <h4 class="font-mono text-white text-xs uppercase font-bold mb-1">Secure_Contracts</h4>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-tight">Full intellectual property guarantee and binding SLAs.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 border-b border-white/5 hover:bg-white/5 transition-colors group">
+                        <i data-lucide="zap" class="text-slate-500 group-hover:text-electric-500"></i>
+                        <div>
+                            <h4 class="font-mono text-white text-xs uppercase font-bold mb-1">Market_Growth</h4>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-tight">Transitioning into Digital Marketing & International Support layers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Access CTA -->
+    <section id="contact" class="py-24 bg-electric-500 relative">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 text-white">
+            <h2 class="text-4xl md:text-6xl font-black mb-8 italic uppercase tracking-tighter">Initializes Project Launch</h2>
+            <p class="max-w-lg mx-auto font-mono text-[11px] mb-12 uppercase tracking-widest text-white/70 italic underline">Connection Required: Input target coordinates below</p>
+            <form class="max-w-sm mx-auto flex flex-col gap-4">
+                <input type="email" placeholder="AUTHENTICATE_EMAIL" class="px-6 py-5 bg-navy-950/20 border-b-2 border-white/50 text-white focus:border-white focus:outline-none placeholder:text-white/40 font-mono text-xs">
+                <button class="bg-white text-navy-950 px-8 py-5 font-black uppercase tracking-widest text-xs hover:bg-navy-950 hover:text-white transition-all shadow-xl shadow-black/10">Authorize Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Technical Footer -->
+    <footer class="py-10 border-t border-white/5 bg-navy-950 text-center font-mono">
+        <div class="flex justify-center space-x-12 mb-6">
+            <span class="text-[10px] text-slate-700 tracking-[0.4em] italic uppercase">Built_For_Growth</span>
+            <span class="text-[10px] text-slate-700 tracking-[0.4em] italic uppercase">Deploy_Worldwide</span>
+        </div>
+        <p class="text-[9px] text-slate-800 uppercase">&copy; 2024 LAX_DIGITAL // MISSION: TRANSCEND. <br>All data integrity preserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleMenu() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isClosing = !sidebar.classList.contains('translate-x-full');
+
+            if (isClosing) {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+                overlay.classList.add('opacity-0');
+            } else {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    sidebar.classList.remove('translate-x-full');
+                }, 5);
+            }
+        }
+    </script>
+</body>
+</html>
